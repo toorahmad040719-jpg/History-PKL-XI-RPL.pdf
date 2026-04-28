@@ -1,0 +1,149 @@
+/* Background vintage */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #e4cfa3;
+    background-image: url("https://www.transparenttextures.com/patterns/aged-paper.png");
+}
+
+/* Container */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    margin: 10px 0;
+    letter-spacing: 3px;
+}
+
+.header h3 {
+    letter-spacing: 2px;
+    font-weight: 400;
+}
+
+.header p {
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+}
+
+/* garis tengah */
+.timeline::before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    background: #5a3e1b;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* item */
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+}
+
+/* kiri */
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+/* kanan */
+.timeline-item:nth-child(even) {
+    left: 50%;
+}
+
+/* titik */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    background: #5a3e1b;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(even)::before {
+    left: -10px;
+}
+
+/* card */
+.card {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    position: relative;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* nomor */
+.card span {
+    font-size: 30px;
+    font-weight: bold;
+    color: #5a3e1b;
+}
+
+/* judul */
+.card h3 {
+    margin: 10px 0;
+    font-family: 'Playfair Display', serif;
+}
+
+/* footer */
+.footer {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE (HP) */
+@media screen and (max-width: 768px) {
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+        margin-bottom: 30px;
+    }
+
+    .timeline-item:nth-child(even),
+    .timeline-item:nth-child(odd) {
+        left: 0;
+        text-align: left;
+    }
+
+    .timeline-item::before {
+        left: 10px;
+    }
+}
